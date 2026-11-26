@@ -15,4 +15,9 @@ class Horario extends Model{
         'inicio_horario',
         'final_horario'
     ];
+
+    // Relacionamento entre tabelas
+    public function agendamentos(){
+        
+    }
 }
