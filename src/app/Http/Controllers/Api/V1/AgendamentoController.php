@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
+use App\Models\Horario;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -42,6 +43,11 @@ class AgendamentoController extends Controller{
             'id_horario'    => 'required|integer',
             'data'          => 'required|data_format:Y-m-d|after_or_equal:today'
         ]);
+
+        Servico::findOrFail($dados['id_servico']);
+        Horario::findOrFail($dados['id_'])
+
+
     }
 
 }
