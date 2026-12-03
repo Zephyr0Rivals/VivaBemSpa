@@ -27,7 +27,7 @@
 
 <div class="modal fade" id="modal-add-eventos" tabindex="-1" aria-labelledby="modal-add-eventos-label" aria-hidden="true">
   <div class="modal-dialog"><div class="modal-content">
-    <form method="POST" action="{{ route('admin.eventos.store') }}">
+    <form method="POST" action="{{ route('admin.evento.store') }}">
       @csrf
       <div class="modal-header"><h5 class="modal-title" id="modal-add-evento-label">Adicionar evento</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button></div>
       <div class="modal-body">

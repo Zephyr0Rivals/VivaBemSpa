@@ -1,137 +1,93 @@
 @include('partials.admin.header')
 
-<div class="row">
-              <!--begin::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 1-->
-                <div class="small-box text-bg-primary">
-                  <div class="inner">
-                    <h3>0</h3>
+<section class="dashboard-page" aria-labelledby="dashboard-title">
+  <div class="dashboard-welcome mb-4">
+    <div>
+      <span class="eyebrow">VIVABEM SPA · GESTÃO</span>
+      <h1 id="dashboard-title">Visão geral</h1>
+      <p>Acompanhe os principais cadastros e a agenda do espaço.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ route('admin.evento.index') }}"><i class="bi bi-calendar-plus me-2"></i>Gerenciar eventos</a>
+  </div>
 
-                    <p>Clientes</p>
-                  </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    Mais informações <i class="bi bi-link-45deg"></i>
-                  </a>
-                </div>
-                <!--end::Small Box Widget 1-->
-              </div>
-              <!--end::Col-->              
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 3-->
-                <div class="small-box text-bg-warning">
-                  <div class="inner">
-                    <h3>0</h3>
-                    <p>Produtos</p>
-                  </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    Mais informações <i class="bi bi-link-45deg"></i>
-                  </a>
-                </div>
-                <!--end::Small Box Widget 3-->
-              </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 2-->
-                <div class="small-box text-bg-success">
-                  <div class="inner">
-                    <h3>0</h3>
-                    <p>Produto em Destaque</p>
-                  </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    Mais informações <i class="bi bi-link-45deg"></i>
-                  </a>
-                </div>
-                <!--end::Small Box Widget 2-->
-              </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 4-->
-                <div class="small-box text-bg-danger">
-                  <div class="inner">
-                    <h3>R$ 0,00</h3>
+  <div class="row g-3 g-xl-4 mb-4">
+    @php($metricas = [
+      ['label' => 'Especialistas', 'valor' => $totalEspecialistas ?? 0, 'icone' => 'bi-person-heart', 'classe' => 'metric-green', 'rota' => 'admin.especialista.index'],
+      ['label' => 'Equipamentos', 'valor' => $totalEquipamentos ?? 0, 'icone' => 'bi-tools', 'classe' => 'metric-lime', 'rota' => 'admin.equipamento.index'],
+      ['label' => 'Eventos', 'valor' => $totalEventos ?? 0, 'icone' => 'bi-calendar-event', 'classe' => 'metric-gold', 'rota' => 'admin.evento.index'],
+      ['label' => 'Imagens da galeria', 'valor' => $totalGaleria ?? 0, 'icone' => 'bi-images', 'classe' => 'metric-sage', 'rota' => 'admin.galeria.index'],
+    ])
+    @foreach($metricas as $metrica)
+      <div class="col-12 col-sm-6 col-xl-3">
+        <a class="metric-card {{ $metrica['classe'] }}" href="{{ route($metrica['rota']) }}">
+          <span class="metric-icon"><i class="bi {{ $metrica['icone'] }}"></i></span>
+          <span class="metric-label">{{ $metrica['label'] }}</span>
+          <strong class="metric-value">{{ $metrica['valor'] }}</strong>
+          <span class="metric-link">Ver detalhes <i class="bi bi-arrow-up-right"></i></span>
+        </a>
+      </div>
+    @endforeach
+  </div>
 
-                    <p>Valor total de Vendas</p>
-                  </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      clip-rule="evenodd"
-                      fill-rule="evenodd"
-                      d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z"
-                    ></path>
-                    <path
-                      clip-rule="evenodd"
-                      fill-rule="evenodd"
-                      d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    Mais informações <i class="bi bi-link-45deg"></i>
-                  </a>
-                </div>
-                <!--end::Small Box Widget 4-->
-              </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <div class="small-box text-bg-info">
-                  <div class="inner">
-                    <h3>{{ $totalEspecialistas ?? 0 }}</h3>
-                    <p>Especialistas</p>
-                  </div>
-                  <a href="{{ route('admin.especialista.index') }}" class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover">
-                    Ver especialistas <i class="bi bi-link-45deg"></i>
-                  </a>
-                </div>
-              </div>
-            </div>
+  <div class="row g-3 g-xl-4 mb-4">
+    <div class="col-12 col-xl-8">
+      <section class="card dashboard-card h-100">
+        <div class="card-header"><div><span class="eyebrow">PLANEJAMENTO</span><h2 class="card-title">Calendário de eventos</h2></div><a href="{{ route('admin.evento.index') }}" class="btn btn-light btn-sm">Abrir agenda <i class="bi bi-arrow-right ms-1"></i></a></div>
+        <div class="card-body"><div id="dashboard-calendar" aria-label="Calendário dos eventos"></div></div>
+      </section>
+    </div>
+    <div class="col-12 col-xl-4">
+      <section class="card dashboard-card h-100">
+        <div class="card-header"><div><span class="eyebrow">AGENDA</span><h2 class="card-title">Próximos eventos</h2></div><span class="agenda-count">{{ $proximosEventos->count() }}</span></div>
+        <div class="card-body agenda-list">
+          @forelse($proximosEventos as $evento)
+            @php($dataEvento = \Illuminate\Support\Carbon::parse($evento['start']))
+            <article class="agenda-item">
+              <div class="agenda-date"><strong>{{ $dataEvento->format('d') }}</strong><span>{{ mb_strtoupper($dataEvento->locale('pt_BR')->translatedFormat('M')) }}</span></div>
+              <div class="agenda-detail"><h3>{{ $evento['title'] }}</h3><p><i class="bi bi-clock me-1"></i>{{ $dataEvento->format('H:i') }} <span class="agenda-dot">·</span> {{ $evento['category'] ?: 'Sem categoria' }}</p></div>
+            </article>
+          @empty
+            <div class="empty-state"><i class="bi bi-calendar2-check"></i><p>Nenhum evento futuro cadastrado.</p><a href="{{ route('admin.evento.index') }}">Adicionar evento</a></div>
+          @endforelse
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <section class="card dashboard-card dashboard-chart mb-4">
+    <div class="card-header"><div><span class="eyebrow">INDICADORES</span><h2 class="card-title">Cadastros do VivaBem</h2></div><span class="text-body-secondary small">Totais atuais</span></div>
+    <div class="card-body"><div class="chart-wrap"><canvas id="dashboard-metrics-chart" aria-label="Gráfico dos totais cadastrados" role="img"></canvas></div></div>
+  </section>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.20/index.global.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const calendarElement = document.getElementById('dashboard-calendar');
+  if (calendarElement && window.FullCalendar) {
+    const calendar = new FullCalendar.Calendar(calendarElement, {
+      locale: 'pt-br', initialView: 'dayGridMonth', initialDate: @json($dataInicial),
+      headerToolbar: { start: 'prev,next today', center: 'title', end: 'dayGridMonth,timeGridWeek,listWeek' },
+      buttonText: { today: 'Hoje', month: 'Mês', week: 'Semana', list: 'Lista' },
+      height: 'auto', nowIndicator: true, dayMaxEvents: true, events: @json($eventos),
+      eventClick(info) { window.location.href = @json(route('admin.evento.index')); }
+    });
+    calendar.render();
+  }
+  const chartCanvas = document.getElementById('dashboard-metrics-chart');
+  if (chartCanvas && window.Chart) {
+    new Chart(chartCanvas, {
+      type: 'bar',
+      data: {
+        labels: ['Especialistas', 'Equipamentos', 'Eventos', 'Galeria'],
+        datasets: [{
+          data: [@json($totalEspecialistas ?? 0), @json($totalEquipamentos ?? 0), @json($totalEventos ?? 0), @json($totalGaleria ?? 0)],
+          backgroundColor: ['#556b1f', '#8ba63a', '#d4af37', '#b8c58a'], borderRadius: 10, maxBarThickness: 54
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#edf0e7' } }, x: { grid: { display: false } } } }
+    });
+  }
+});
+</script>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="light" data-lte-color-mode="off">
   <!--begin::Head-->
   <head>
     @include('partials.admin.head')
@@ -16,7 +16,7 @@
       @include('partials.admin.menu-lateral')
       <!--end::Sidebar-->
       <!--begin::App Main-->
-      <main class="app-main">
+      <div class="app-main">
               <!--begin::App Content Header-->
 
         <!--end::App Content Header-->
@@ -36,7 +36,7 @@
           <!--end::Container-->
         </div>
         <!--end::App Content-->
-      </main>
+      </div>
       <!--end::App Main-->
       <!--begin::Footer-->
       @include('partials.admin.footer')

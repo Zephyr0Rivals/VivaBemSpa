@@ -41,8 +41,7 @@ Route::post('/dashboard/galeria', [AdminController::class, 'galeriaStore'])->nam
 Route::put('/dashboard/galeria/{id}', [AdminController::class, 'galeriaUpdate'])->name('admin.galeria.update');
 Route::delete('/dashboard/galeria/{id}', [AdminController::class, 'galeriaDestroy'])->name('admin.galeria.destroy');
 
-// URLs sem página própria exibem a página inicial.
-Route::fallback([HomeController::class, 'index']);
+
 
 Route::get('/galeria/{id}', [HomeController::class, 'galeriaShow'])->name('imagem_galeria');
 
@@ -101,3 +100,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
         });
+        
+        // URLs sem página própria exibem a página inicial.
+    Route::fallback([HomeController::class, 'index']);

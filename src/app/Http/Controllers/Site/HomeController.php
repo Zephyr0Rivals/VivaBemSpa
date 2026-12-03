@@ -17,18 +17,8 @@ class HomeController extends Controller
         $listaServico = Servico::where('status_servico', 'ATIVO')->get();
 
         // Busca os depoimentos aprovados
-        $depoimentos = DB::connection('mysql')->table('tbl_depoimento')
-            ->leftJoin('tbl_cliente', 'tbl_depoimento.id_cliente', '=', 'tbl_cliente.id_cliente')
-            ->where('tbl_depoimento.status_depoimento', 'APROVADO')
-            ->select([
-                'tbl_depoimento.titulo_depoimento',
-                'tbl_depoimento.descricao_depoimento',
-                'tbl_depoimento.nota_depoimento',
-                'tbl_cliente.nome_cliente',
-            ])
-            ->orderByDesc('tbl_depoimento.data_criacao_depoimento')
-            ->get();
-
+     
+        $depoimentos = collect();
         // Busca os eventos ativos (nomeado exatamente como $eventos)
         $eventos = DB::connection('mysql')->table('tbl_evento')
             ->leftJoin('tbl_categoria', 'tbl_evento.id_categoria', '=', 'tbl_categoria.id_categoria')
@@ -39,6 +29,6 @@ class HomeController extends Controller
             ->get();
 
         // Retorna a view no FINAL com todas as variáveis necessárias
-        return view('site.home.home', compact('listaServico', 'listaGaleria', 'depoimentos', 'eventos'));
+        return view('site.home.home', compact('listaServico', 'listaGaleria', 'depoimentos',  'eventos'));
     }
 }

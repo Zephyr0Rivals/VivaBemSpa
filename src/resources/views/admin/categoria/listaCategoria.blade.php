@@ -141,32 +141,10 @@
                     <div class="float-start pt-1 fs-7 text-body-secondary">
                       Total de categorias:
                       <strong>
-                        {{ $listaCategoria->count() }}
+                        {{ $listaCategoria->total() }}
                       </strong>
                     </div>
-                    <ul class="pagination pagination-sm m-0 float-end">
-                      <li class="page-item disabled">
-                        <a class="page-link" href="#" aria-label="Previous"> &laquo; </a>
-                      </li>
-                      <li class="page-item active">
-                        <a class="page-link" href="#">1</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">2</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">3</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">4</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">5</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#" aria-label="Next"> &raquo; </a>
-                      </li>
-                    </ul>
+                    {{ $listaCategoria->onEachSide(1)->links('pagination::bootstrap-5') }}
                   </div>
                   <!--end::Card Footer-->
                 </div>
