@@ -45,6 +45,15 @@ Route::delete('/dashboard/galeria/{id}', [AdminController::class, 'galeriaDestro
 
 Route::get('/galeria/{id}', [HomeController::class, 'galeriaShow'])->name('imagem_galeria');
 
+
+/*
+|--------------------------------------------------------------------------
+//                          Documentação da API 
+|--------------------------------------------------------------------------
+*/
+Route::view('/documentacao', 'api.documentacao')->name('api.documentacao');
+
+
 #  ÁREA RESTRITA - Todas as rotas deste grupo exigem autenticação.
 
 /*
