@@ -34,4 +34,7 @@ class Servico extends Model
     public function agendamentos(){
         return $this->hasMany(Agendamento::class, 'id_horario', 'id_horario');
     }
+    public function detalhesServico(){
+        return $this->hasMany(Agendamento::class, 'id_servico', 'id_servico');
+    }
 }

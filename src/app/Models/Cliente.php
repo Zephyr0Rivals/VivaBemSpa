@@ -33,7 +33,7 @@ class Cliente extends Model{
         return $this->hasMany(Favoritos::class, 'id_cliente', 'id_cliente');
     }
     public function agendamentos(){
-        return $this->hasMany(Agendamento::class, 'id_horario', 'id_horario');
+        return $this->hasMany(Agendamento::class, 'id_cliente', 'id_cliente');
     }
 }
 

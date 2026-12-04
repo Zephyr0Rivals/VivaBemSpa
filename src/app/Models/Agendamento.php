@@ -19,6 +19,9 @@ class Agendamento extends Model
         'id_servico',
         'id_horario',
         'data_agendamento',
+        'id_especialista',
+        'id_sala',
+        'observacao_agendamento',
         'status_agendamento'
     ];
 

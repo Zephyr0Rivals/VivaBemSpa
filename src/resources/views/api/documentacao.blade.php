@@ -84,7 +84,7 @@
                         ['GET', '/servicos', 'Listar serviços ativos em ordem alfabética (rota atual; no catálogo: /servico, com busca, categoria e destaque)', '200: { success, message, total, data: [servicos] }', true],
                         ['GET', '/servicos/{id}', 'Detalhes de produto disponível', '200: { success, message, data: servicoAtual } | 404 produto não encontrado', true],
                         ['GET', '/servicos/{id}}/depoimentos', 'Busca os depoimentos, do mais novo ao mais velho, de um serviço específico, se houver', '200: { success, message, total, data: [depoimentos] } | 404 Depoimentos não encontrado', true],
-                        ['GET', '/servicos/{id}/horarios', 'Ver todos os horários disponíveis para tratamento', '200: { success, data: [horarios] }', false],
+                        ['GET', '/servicos/{id}/horarios', 'Ver todos os horários disponíveis para tratamento em um dia específico', '200: { success, data: [horarios] } |404 o serviço não foi encontrado | 422 data anterior à hoje', true],
                     ],
 
                     '4. Perfil e notificações (requer login)' => [
@@ -98,9 +98,9 @@
                     ],
 
                     '5. Agendamentos (requer login)' => [
-                        ['GET', '/agendamentos', 'Listar todos os agendamentos do cliente', '200: { success, total, data: [agendamentos] }', false],
-                        ['GET', '/agendamentos/{id}', 'Consultar serviço, valor, data e status', '200: { success, data: { servico, valor, data, status } }', false],
-                        ['POST', '/agendamentos', 'Criar um novo agendamento', '201: { success, data: { agendamento } } | 422 | 409 horário indisponível', false],
+                        ['GET', '/agendamentos/{id}', 'Listar todos os agendamentos do cliente', '200: { success, total, data: [agendamentos] }', true],
+                        ['GET', '/agendamentos/{id}/servico', 'Consultar serviço, valor, data e status', '200: { success, data: { servico, valor, data, status } }', false],
+                        ['POST', '/agendamentos', 'Criar um novo agendamento', '201: { success, data: { agendamento } } | 422 horário não encontrado| 409 horário indisponível', true],
                         ['POST', '/agendamentos/{id}/cancelamento', 'Solicitar o cancelamento de um agendamento', '200: { success, data: agendamento } 404 agendamento não encontrado| 409 não foi possível encontrar o agendmaneto', false],
                         ['POST', '/agendamentos/{id}/avaliacao', 'Registrar uma nova avaliação após a conclusão do agendamento', '201: { success, data: avaliacoes } | 422 | 409 já avaliado', false],
                     

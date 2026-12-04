@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\StatusController;
 use App\Http\Controllers\Api\V1\CadastroController;
 use App\Http\Controllers\Api\V1\ServicoController;
+use App\Http\Controllers\Api\V1\CategoriaController;
 use App\Http\Controllers\Api\V1\DisponibilidadeController;
 use App\Http\Controllers\Api\V1\FavoritosController;
 use App\Http\Controllers\Api\V1\AgendamentoController;
@@ -36,8 +37,12 @@ Route::prefix('v1')->group(function(){
 
     //Agendamentos
     Route::get('/servicos/{id}/horarios', [AgendamentoController::class, 'horariosLivres']);
-    
-    // ex: GET /api/v1/servicos/3/horarios?data=2026-12-15 
-    // (o "?data" serve para específicar uma data, não sendo 
-    // obrigatório para buscar um serviço específico)
+    // ex: GET /api/v1/servicos/3/horarios?data=2026-12-30 
+    // (o "?data" serve para específicar uma data)
+    Route::post('/agendamento', [AgendamentoController::class, 'store']);
+    Route::get('/agendamentos/{id}', [AgendamentoController::class, 'agendamentos']);
+    Route::get('/agendamentos/{id}/servico', [AgendamentoController::class, 'detalhesAgendamento']);
+
+
+
 }); 
