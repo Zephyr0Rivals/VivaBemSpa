@@ -10,7 +10,7 @@ use App\Models\Servico;
 
 class ServicoController extends Controller
 {
-    // Listar todos os servico
+    // API que lista todos os servico
     public function index(): JsonResponse
     {
         // 1- Consultar os servico no banco
@@ -27,7 +27,7 @@ class ServicoController extends Controller
         ], 200);
     }
 
-    // Buscar um id específico
+    // API que busca um id específico
     public function show(int $id): JsonResponse
     {
         $servico = Servico::where('status_servico', 'ATIVO')->findOrFail($id);
@@ -39,7 +39,7 @@ class ServicoController extends Controller
         ], 200);
     }
 
-    // Lista um depoimento de um serviço específico
+    // API que lista um depoimento de um serviço específico
     public function depoimentos(int $id): JsonResponse
     {
         $servico = Servico::findOrFail($id);
@@ -57,12 +57,12 @@ class ServicoController extends Controller
             'data'      => $depoimentos,
         ]);
     }
-    // Buscar os horários de um serviço especifíco
+    // API que busca os horários de um serviço específico
     public function horarios(int $id): JsonResponse
     {
         $servico = Servico::findOrFail($id);
 
-        $depoimentos = $servico->depoimentos()
+        $hora = $servico->hora()
             ->where('status_depoimento', 'APROVADO')
             ->with('clientes:id_cliente,nome_cliente,foto_cliente')
             ->orderByDesc('id_depoimento')
@@ -71,8 +71,8 @@ class ServicoController extends Controller
         return response()->json([
             'success'   => true,
             'message'   => 'depoimentos consultados com sucesso',
-            'total'     => $depoimentos->count(),
-            'data'      => $depoimentos,
+            'total'     => $hora->count(),
+            'data'      => $hora,
         ]);
     }
 }

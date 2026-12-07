@@ -30,20 +30,23 @@ class AgendamentoController extends Controller{
             'data'      => $agendamentos,
         ]);
     }
-
+    
+    // API que expande os dados do serviço agendado pelo cliente //<-- colocar id do login aqui
     public function detalhesAgendamento(int $id): JsonResponse{
         
-        $detalhesAgendamento = Agendamento::findOrFail($id);
+        $agendamento = Agendamento::
+            with('detalhes:id_servico,nome_servico,imagem_servico,descricao_servico')
+            ->findOrFail($id);
 
-        $detalhes = $detalhesAgendamento->detalhes()
-            ->with('Servico:nome_servico, imagem_servico', 'data_agendamento', 'status_agendamtno')
-            ->orderByDesc('data_agendamento')
-            ->get();
-
+        
         return response()->json([
             'success'   => true,
-            'message'   => 'serviço agendado consultado com sucesso',
-            'data'      => $detalhesAgendamento,
+            'message'   => 'detalhes do agendamento consultado com sucesso',
+            'data'      => [
+                'data_agendamento'      => $agendamento->data_agendamento,
+                'status_agendamento'    => $agendamento->status_agendamento,
+                'servico'               => $agendamento->detalhes,
+            ],
         ]);
     }
     
@@ -84,7 +87,6 @@ class AgendamentoController extends Controller{
     // API (POST) que faz um agendamentos
     public function store(Request $request): JsonResponse
     {
-
         // 1. Verifica se aqueles serviço, horário e data existem
         $dados = $request->validate([
             'id_cliente'        => 'required|integer',
@@ -104,7 +106,7 @@ class AgendamentoController extends Controller{
 
         try {
             $agendamentos = Agendamento::create([
-                'id_cliente'            => $dados['id_cliente'], // do login (token), nunca do corpo do 
+                'id_cliente'            => $dados['id_cliente'], //<-- colocar id do login aqui
                 'id_servico'            => $dados['id_servico'],
                 'id_horario'            => $dados['id_horario'],
                 'id_especialista'       => $dados['id_especialista'],
@@ -129,5 +131,58 @@ class AgendamentoController extends Controller{
             'data' => $agendamentos,
         ], 201);
     }
+    // API que cancela um agendamento PENDENTE ou CONFIRMADO //<-- colocar id do login aqui
+    public function cancelar(int $id): JsonResponse{
+
+        $cancelamento = Agendamento::where('id_agendamento', $id)
+            ->whereIn('status_agendamento', ['PENDENTE', 'CONFIRMADO'])
+            ->firstOrFail();
+        
+        $cancelamento->update(['status_agendamento'  => 'CANCELADO']);
+
+        return response()->json([
+            'success'   => true,
+            'message'   => 'agendamento cancelado com sucesso',
+            'data'      => $cancelamento,
+        ], 200);
+    }
+    public function pendetesDepoimento(): JsonResponse{
+        
+        $pendentes = Agendamento::where('id_cliente')
+            ->where('status_agendamento', 'CONCLUIDO')
+            ->doesntHave('depoimento')
+            ->where('qtd_dispensas_avaliacao', '<', 3)           // depois de 3 "depois", para de perguntar
+            ->where(function ($q) {                              // ← os parênteses importam
+                $q->whereNull('lembrar_avaliacao_agendamento')
+                    ->orWhere('lembrar_avaliacao_agendamento', '<=', now());
+            })
+            ->with('servico:id_servico,nome_servico')
+            ->get();
+
+        return response()->json([
+            'success'   => true,
+            'total'     => $pendentes->count(),
+            'data'      => $pendentes,
+        ]);
+    }
+
+    public function dispensarDepoimento(int $id): JsonResponse{
+        
+        $agendamento = Agendamento::where('id_agendamento', $id)
+            ->where('id_cliente')
+            ->where('status_agendamento', 'CONCLUIDO')
+            ->doesntHave('depoimento')
+            ->firstOrFail();
+
+        $agendamento->update([
+            'lembrar_avaliacao_agendamento'    => now()->addDays(3),
+            'qtd_dispensas_avaliacao_agendamento' => $agendamento->qtd_dispensas_avaliacao_agendamento + 1,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'tudo bem, perguntaremos novamente mais tarde',
+        ]);
+}
 
 }

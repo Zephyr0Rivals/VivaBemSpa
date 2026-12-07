@@ -1,0 +1,10 @@
+$kind: http-request
+description: ""
+url: http://localhost:8003/api/v1/agendamentos/1/cancelar
+method: PATCH
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: ""
+order: 5000

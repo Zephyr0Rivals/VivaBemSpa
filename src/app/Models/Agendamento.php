@@ -34,5 +34,11 @@ class Agendamento extends Model
      public function horario(){
         return $this->belongsTo(Cliente::class, 'id_horario', 'id_horario');
     }
+    public function detalhes(){
+        return $this->belongsTo(Servico::class, 'id_servico', 'id_servico');
+    }
+    public function depoimentos(){
+        return $this->hasOne(Depoimento::class, 'id_agendamento', 'id_agendamento');
+    }
 }
 

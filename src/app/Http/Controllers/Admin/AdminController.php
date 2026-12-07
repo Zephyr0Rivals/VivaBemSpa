@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Equipamento;
 use App\Models\Galeria;
 use App\Models\Categoria;
+use App\Models\Agendamento;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\CssSelector\XPath\Extension\FunctionExtension;
 
 class AdminController extends Controller
 {
@@ -47,9 +50,11 @@ class AdminController extends Controller
         try {
             Equipamento::create($dados);
 
-            return redirect()->route('admin.equipamento.index')->with('sucesso', 'Equipamento cadastrado com sucesso!');
-        } catch (\Exception $e) {
-            return redirect()->route('admin.equipamento.index')->with('erro', 'Erro ao cadastrar o equipamento.');
+            return redirect()->route('admin.equipamento.index')
+                ->with('sucesso', 'Equipamento cadastrado com sucesso!');
+            } catch (\Exception $e) {
+            return redirect()->route('admin.equipamento.index')
+                ->with('erro', 'Erro ao cadastrar o equipamento.');
         }
     }
 
@@ -324,4 +329,19 @@ class AdminController extends Controller
 
         return redirect()->route('admin.evento.index')->with('success', 'Evento adicionado ao calendário.');
     }
-}
+
+    // AGENDAMENTO:::UPDATE
+
+    public function concluirAgendamento(Request $request, $id)
+    {
+        $agendamento = Agendamento::where('id_agendamento', $id)
+            ->where('status_agendamento', 'CONFIRMADO')
+            ->firstOrFail();
+
+        $agendamento->update(['status_agendamento' => 'CONCLUIDO']);
+
+            return redirect()->route('admin.equipamento.index')->with('sucesso', 'Equipamento atualizado com sucesso!');
+        } catch (\Exception $e) {
+            return redirect()->route('admin.equipamento.index')->with('erro', 'Erro ao atualizar o equipamento.');
+        }
+    }

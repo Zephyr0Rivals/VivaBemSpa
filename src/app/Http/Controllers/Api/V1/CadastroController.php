@@ -10,7 +10,8 @@ use Illuminate\Support\Facades\Hash;
 // use Psy\Util\Json;
 
 class CadastroController extends Controller
-{
+{   
+    // API que faz o cadastro de um cliente
     public function store(Request $request): JsonResponse
     {
         // 1- Confere se a ficha veio preenchida corretamente
@@ -53,18 +54,15 @@ class CadastroController extends Controller
 
     }
 
-    public function index(): JsonResponse{
+    //API que busca os dados cadastrados de um cliente logado
+    public function consulta(int $id): JsonResponse{
 
-        $consultaCliente = Cliente::where('status_cliente', 'ATIVO')
-        ->orderBy('nome_cliente', 'asc')
-        ->get();
+        $cliente = Cliente::findOrFail($id);
 
         return response()->json([
-            'success' => true,
-            'message' => 'clientes consultados com sucesso',
-            'total' => $consultaCliente->count(),
-            'data'=> $consultaCliente
-
+            'success'   => true,
+            'message'   => 'dados do cliente consultados com sucesso',
+            'data'      => $cliente,
 
         ], 200);
 
