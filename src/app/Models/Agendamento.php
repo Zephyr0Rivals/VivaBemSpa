@@ -22,6 +22,8 @@ class Agendamento extends Model
         'id_especialista',
         'id_sala',
         'observacao_agendamento',
+        'lembrar_avaliacao_agendamento',
+        'qtd_dispensas_avaliacao_agendamento',
         'status_agendamento'
     ];
 

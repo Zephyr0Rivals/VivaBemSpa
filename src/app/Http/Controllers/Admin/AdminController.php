@@ -340,8 +340,8 @@ class AdminController extends Controller
 
         $agendamento->update(['status_agendamento' => 'CONCLUIDO']);
 
-            return redirect()->route('admin.equipamento.index')->with('sucesso', 'Equipamento atualizado com sucesso!');
+            return redirect()->route('admin.agendamento.index')->with('sucesso', 'Agendamento atualizado com sucesso!');
         } catch (\Exception $e) {
-            return redirect()->route('admin.equipamento.index')->with('erro', 'Erro ao atualizar o equipamento.');
+            return redirect()->route('admin.agendamento.index')->with('erro', 'Erro ao atualizar o agendamento.');
         }
     }

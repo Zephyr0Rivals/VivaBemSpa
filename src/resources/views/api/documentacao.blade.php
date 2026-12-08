@@ -102,7 +102,7 @@
                         ['GET', '/agendamentos/{id}/detalhe', 'Consultar serviço, valor, data e status', '200: { success, data: { servico, descricao, data, status } }', true],
                         ['POST', '/agendamentos', 'Criar um novo agendamento', '201: { success, data: { agendamento } } | 422 horário não encontrado| 409 horário indisponível', true],
                         ['PATCH', '/agendamentos/{id}/cancelar', 'Solicitar o cancelamento de um agendamento', '200: { success, data: agendamento } 404 agendamento não encontrado| 409 não foi possível encontrar o agendamento', true],
-                        ['POST', '/agendamentos/{id}/depoimento', 'Registrar uma nova avaliação após a conclusão do agendamento', '201: { success, data: avaliacoes } | 422 | 409 já avaliado', false],
+                        ['POST', '/agendamentos/{id}/depoimentos', 'Registrar uma nova avaliação após a conclusão do agendamento', '201: { success, data: avaliacoes } | 422 | 409 já avaliado', true],
                     
                     ],
                 ];

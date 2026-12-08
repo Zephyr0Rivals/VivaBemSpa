@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Models\Horario;
 use App\Models\Servico;
+use App\Models\Depoimento;
+use App\Models\Cliente;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
 use App\Models\Agendamento;
-use App\Models\Cliente;
+
 
 class AgendamentoController extends Controller{
 
@@ -146,13 +148,14 @@ class AgendamentoController extends Controller{
             'data'      => $cancelamento,
         ], 200);
     }
-    public function pendetesDepoimento(): JsonResponse{
+    // API que verifica se há depoimentos pendentes em agendamentos CONCLUÍDOS
+    public function pendentesDepoimento(int $id): JsonResponse{  //<-- colocar id do login aqui
         
-        $pendentes = Agendamento::where('id_cliente')
+        $pendentes = Agendamento::where('id_cliente', $id)
             ->where('status_agendamento', 'CONCLUIDO')
-            ->doesntHave('depoimento')
-            ->where('qtd_dispensas_avaliacao', '<', 3)           // depois de 3 "depois", para de perguntar
-            ->where(function ($q) {                              // ← os parênteses importam
+            ->doesntHave('depoimentos')
+            ->where('qtd_dispensas_avaliacao_agendamento', '<', 3)  // depois de 3 "depois", para de perguntar se o cliente quer agendar
+            ->where(function ($q) {  // ← os parênteses importam
                 $q->whereNull('lembrar_avaliacao_agendamento')
                     ->orWhere('lembrar_avaliacao_agendamento', '<=', now());
             })
@@ -165,18 +168,19 @@ class AgendamentoController extends Controller{
             'data'      => $pendentes,
         ]);
     }
-
+    // API que conta quantas vezes o cliente dispensam o depoimento de um agendamento CONCLUIDO
+    // Caso passe de 3 ele para de mandar lembrentes na notificação
     public function dispensarDepoimento(int $id): JsonResponse{
         
         $agendamento = Agendamento::where('id_agendamento', $id)
-            ->where('id_cliente')
+            ->where('id_cliente') //<-- colocar id do login aqui
             ->where('status_agendamento', 'CONCLUIDO')
-            ->doesntHave('depoimento')
+            ->doesntHave('depoimentos')
             ->firstOrFail();
 
         $agendamento->update([
-            'lembrar_avaliacao_agendamento'    => now()->addDays(3),
-            'qtd_dispensas_avaliacao_agendamento' => $agendamento->qtd_dispensas_avaliacao_agendamento + 1,
+            'lembrar_avaliacao_agendamento'         => now()->addDays(3),
+            'qtd_dispensas_avaliacao_agendamento'   => $agendamento->qtd_dispensas_avaliacao_agendamento + 1,
         ]);
 
         return response()->json([
