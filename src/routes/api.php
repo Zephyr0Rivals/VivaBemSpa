@@ -6,9 +6,12 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\V1\StatusController;
 use App\Http\Controllers\Api\V1\CadastroController;
 use App\Http\Controllers\Api\V1\ServicoController;
+use App\Http\Controllers\Api\V1\CategoriaController;
 use App\Http\Controllers\Api\V1\DisponibilidadeController;
 use App\Http\Controllers\Api\V1\FavoritosController;
 use App\Http\Controllers\Api\V1\AgendamentoController;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\PerfilController;
 use KitLoong\MigrationsGenerator\Schema\Models\Index;
 
 
@@ -40,4 +43,16 @@ Route::prefix('v1')->group(function(){
     // ex: GET /api/v1/servicos/3/horarios?data=2026-12-15 
     // (o "?data" serve para específicar uma data, não sendo 
     // obrigatório para buscar um serviço específico)
+
+    Route::get('/auth/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1');
+
+    // Requer token Sanctum válido
+    Route::middleware('auth:sanctum')->group(function (){
+        Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::get('/perfil', [PerfilController::class, 'show']);
+        Route::patch('/perfil', [PerfilController::class, 'update']);
+    });
+
 }); 

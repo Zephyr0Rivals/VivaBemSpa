@@ -45,7 +45,7 @@ class AgendamentoController extends Controller{
         ]);
 
         Servico::findOrFail($dados['id_servico']);
-        Horario::findOrFail($dados['id_'])
+        Horario::findOrFail($dados['id_']);
 
 
     }
