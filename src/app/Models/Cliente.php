@@ -26,8 +26,8 @@ class Cliente extends Authenticatable
 
     protected $primaryKey = 'id_cliente';
 
-    public const CREATED_AT = 'data_criacao_cliente';
-    public const UPDATED_AT = 'data_atualizacao_cliente';
+    public const CREATED_AT = 'data_criacao';
+    public const UPDATED_AT = 'data_atualizacao';
 
     protected $fillable = [
         'nome_cliente',

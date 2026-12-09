@@ -12,7 +12,7 @@ use App\Http\Controllers\Api\V1\FavoritosController;
 use App\Http\Controllers\Api\V1\AgendamentoController;
 use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\PerfilController;
-use KitLoong\MigrationsGenerator\Schema\Models\Index;
+
 
 
 Route::prefix('v1')->group(function(){
@@ -44,7 +44,9 @@ Route::prefix('v1')->group(function(){
     // (o "?data" serve para específicar uma data, não sendo 
     // obrigatório para buscar um serviço específico)
 
-    Route::get('/auth/login', [AuthController::class, 'login'])
+    Route::post('/auth/login', [AuthController::class, 'login'])
+    ->middleware('throttle:5,1');
+    Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1');
 
     // Requer token Sanctum válido

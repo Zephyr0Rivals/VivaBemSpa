@@ -24,7 +24,7 @@ class AuthController extends Controller
         ]);
         $cliente = Cliente::where('email_cliente', $dados['email'])
         ->first();
-        $hash = (string) ($cliente?->status_cliente ?? '');
+        $hash = (string) ($cliente?->senha_cliente ?? '');
         if (
             !$cliente || $cliente?->status_cliente !== 'ATIVO'
             || password_get_info($hash)['algoName'] === 'unknown'
@@ -36,7 +36,7 @@ class AuthController extends Controller
                 'message' => 'Credenciais inválidas.'
             ], 401);
         }$token = $cliente->createToken(
-            $dados['device_name'] ?? 'app-casa-barista'
+            $dados['device_name'] ?? 'app-vivabemspa'
         )->plainTextToken;
        return response()->json([
         'success'=> true,

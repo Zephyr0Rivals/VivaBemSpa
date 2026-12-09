@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Models\Horario;
+use App\Models\Servico;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Database\QueryException;
@@ -26,7 +27,7 @@ class AgendamentoController extends Controller{
 
         // O quadro inteiro, menos os ocupados
         $livres = Horario::whereNotIn('id_horario', $ocupados)
-            ->orderBy('hora_inicio')
+            ->orderBy('inicio_horario')
             ->get();
 
         return response()->json([
