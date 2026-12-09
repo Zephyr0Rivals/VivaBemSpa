@@ -84,25 +84,25 @@
                         ['GET', '/servicos', 'Listar serviços ativos em ordem alfabética (rota atual; no catálogo: /servico, com busca, categoria e destaque)', '200: { success, message, total, data: [servicos] }', true],
                         ['GET', '/servicos/{id}', 'Detalhes de produto disponível', '200: { success, message, data: servicoAtual } | 404 produto não encontrado', true],
                         ['GET', '/servicos/{id}}/depoimentos', 'Busca os depoimentos, do mais novo ao mais velho, de um serviço específico, se houver', '200: { success, message, total, data: [depoimentos] } | 404 Depoimentos não encontrado', true],
-                        ['GET', '/servicos/{id}/horarios', 'Ver todos os horários disponíveis para tratamento', '200: { success, data: [horarios] }', false],
+                        ['GET', '/servicos/{id}/horarios', 'Ver todos os horários disponíveis para tratamento em um dia específico', '200: { success, data: [horarios] } |404 o serviço não foi encontrado | 422 data anterior à hoje', true],
                     ],
 
                     '4. Perfil e notificações (requer login)' => [
-                        ['GET', '/perfil', 'Consultar dados cadastrais', '200: { success, data: cliente }', false],
+                        ['GET', '/perfil/{id}', 'Consultar dados cadastrais', '200: { success, data: cliente }', true],
                         ['PATCH', '/perfil', 'Atualizar nome, telefone e foto autorizados', '200: { success, data: cliente } | 422', false],
                         ['GET', '/notificacoes', 'Buscar as notifcacoes do usuário', '200: { success, data: [notificacoes] } | 404 ', false],
                         ['GET', '/favoritos', 'Buscar todos os favoritos do usuário', '200: { success, data: [favoritos] }', true],
-                        ['POST', '/favoritos/{id}', 'Favoritar um serviço do spa', '201: { success, data: favoritos } | 404 | 409 já favoritado', false],
-                        ['PATCH', '/favoritos/{id}', 'Remover um serviço de favoritos', '200: { success, message } | 404 sem favoritos', false],
+                        ['POST', '/favoritos/{id}/servico', 'Favoritar um serviço do spa', '201: { success, data: favoritos } | 404 | 409 já favoritado', true],
+                        ['PATCH', '/favoritos/{id}/servico', 'Remover um serviço de favoritos', '200: { success, message } | 404 sem favoritos', true],
 
                     ],
 
                     '5. Agendamentos (requer login)' => [
-                        ['GET', '/agendamentos', 'Listar todos os agendamentos do cliente', '200: { success, total, data: [agendamentos] }', false],
-                        ['GET', '/agendamentos/{id}', 'Consultar serviço, valor, data e status', '200: { success, data: { servico, valor, data, status } }', false],
-                        ['POST', '/agendamentos', 'Criar um novo agendamento', '201: { success, data: { agendamento } } | 422 | 409 horário indisponível', false],
-                        ['POST', '/agendamentos/{id}/cancelamento', 'Solicitar o cancelamento de um agendamento', '200: { success, data: agendamento } 404 agendamento não encontrado| 409 não foi possível encontrar o agendmaneto', false],
-                        ['POST', '/agendamentos/{id}/avaliacao', 'Registrar uma nova avaliação após a conclusão do agendamento', '201: { success, data: avaliacoes } | 422 | 409 já avaliado', false],
+                        ['GET', '/agendamentos/{id}', 'Listar todos os agendamentos do cliente', '200: { success, total, data: [agendamentos] }', true],
+                        ['GET', '/agendamentos/{id}/detalhe', 'Consultar serviço, valor, data e status', '200: { success, data: { servico, descricao, data, status } }', true],
+                        ['POST', '/agendamentos', 'Criar um novo agendamento', '201: { success, data: { agendamento } } | 422 horário não encontrado| 409 horário indisponível', true],
+                        ['PATCH', '/agendamentos/{id}/cancelar', 'Solicitar o cancelamento de um agendamento', '200: { success, data: agendamento } 404 agendamento não encontrado| 409 não foi possível encontrar o agendamento', true],
+                        ['POST', '/agendamentos/{id}/depoimentos', 'Registrar uma nova avaliação após a conclusão do agendamento', '201: { success, data: avaliacoes } | 422 | 409 já avaliado', true],
                     
                     ],
                 ];

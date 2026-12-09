@@ -14,6 +14,7 @@ class Depoimento extends Model{
 
     protected $fillable = [
         'id_cliente',
+        'id_agendamento',
         'id_servico',
         'titulo_depoimento',
         'descricao_depoimento',
@@ -26,4 +27,8 @@ class Depoimento extends Model{
     public function clientes(){
         return $this->belongsTo(Cliente::class, 'id_cliente', 'id_cliente');
     }
+    public function agendamento(){
+        return $this->belongsTo(Agendamento::class, 'id_agendamento', 'id_agendamento');
+    }
+
 }

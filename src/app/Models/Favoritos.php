@@ -11,10 +11,12 @@ class Favoritos extends Model{
     protected $primaryKey = 'id_favoritos';
 
     public const CREATED_AT = 'data_criacao_favoritos';
-    public const UPDATED_AT = 'data_atualizacao_favortios';
+    public const UPDATED_AT = 'data_atualizacao_favoritos';
 
     protected $fillable = [
-        'id_servicos'       
+        'id_cliente',
+        'id_servico',
+        'status_favoritos'      
     ];
 
     public function servicos(){
@@ -23,4 +25,5 @@ class Favoritos extends Model{
     public function clientes(){
         return $this->belongsTo(Cliente::class, 'id_cliente', 'id_cliente');
     }
+
 }

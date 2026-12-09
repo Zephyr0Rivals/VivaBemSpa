@@ -1,0 +1,18 @@
+$kind: http-request
+description: ""
+url: http://localhost:8003/api/v1/agendamentos
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: |-
+    {
+        "id_cliente": 2,
+        "id_servico": 1,
+        "id_horario": 1,
+        "id_especialista": 1,
+        "id_sala": 1,
+        "data_agendamento": "2026-12-30"
+    }
+order: 2000

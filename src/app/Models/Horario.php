@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Models;
+use Illuminate\Database\Eloquent\Model;
 
 class Horario extends Model{
     
@@ -16,8 +16,7 @@ class Horario extends Model{
         'final_horario'
     ];
 
-    // Relacionamento entre tabelas
     public function agendamentos(){
-        
+        return $this->hasMany(Agendamento::class, 'id_horario', 'id_horario');
     }
 }
