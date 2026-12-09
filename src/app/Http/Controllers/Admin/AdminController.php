@@ -14,16 +14,83 @@ use Symfony\Component\CssSelector\XPath\Extension\FunctionExtension;
 
 class AdminController extends Controller
 {
-    public function dashboard()
-    {
-        $totalEspecialistas = DB::connection('mysql')->table('tbl_especialista')->count();
 
-        return view('admin.dashboard', compact('totalEspecialistas'));
-    }
+public function dashboard()
+{
+    // CLIENTES
+    $totalClientes = DB::connection('mysql')
+        ->table('tbl_cliente')
+        ->count();
+
+    // EQUIPAMENTOS
+    $totalEquipamentos = Equipamento::count();
+
+    // ESPECIALISTAS
+    $totalEspecialistas = DB::connection('mysql')
+        ->table('tbl_especialista')
+        ->count();
+
+    // EVENTOS
+    $totalEventos = DB::connection('mysql')
+        ->table('tbl_evento')
+        ->count();
+
+    // GALERIA
+    $totalGaleria = Galeria::count();
+
+    // CATEGORIAS
+    $totalCategorias = DB::connection('mysql')
+        ->table('tbl_categoria')
+        ->count();
+
+    $eventos = DB::connection('mysql')->table('tbl_evento')
+        ->leftJoin('tbl_categoria', 'tbl_evento.id_categoria', '=', 'tbl_categoria.id_categoria')
+        ->select([
+            'tbl_evento.id_evento',
+            'tbl_evento.nome_evento',
+            'tbl_evento.descricao_evento',
+            'tbl_evento.data_evento',
+            'tbl_evento.horario_evento',
+            'tbl_evento.status_evento',
+            'tbl_categoria.nome_categoria',
+        ])
+        ->orderBy('tbl_evento.data_evento')
+        ->orderBy('tbl_evento.horario_evento')
+        ->get()
+        ->map(fn ($evento) => [
+            'id' => $evento->id_evento,
+            'title' => $evento->nome_evento,
+            'start' => $evento->data_evento . 'T' . $evento->horario_evento,
+            'description' => $evento->descricao_evento,
+            'category' => $evento->nome_categoria,
+            'status' => $evento->status_evento,
+        ])
+        ->values();
+
+    $proximosEventos = $eventos
+        ->filter(fn ($evento) => substr($evento['start'], 0, 10) >= now()->toDateString())
+        ->take(5)
+        ->values();
+    $dataInicial = $proximosEventos->first()
+        ? substr($proximosEventos->first()['start'], 0, 10)
+        : now()->toDateString();
+
+    return view('admin.dashboard', compact(
+        'totalClientes',
+        'totalEquipamentos',
+        'totalEspecialistas',
+        'totalEventos',
+        'totalGaleria',
+        'totalCategorias',
+        'eventos',
+        'proximosEventos',
+        'dataInicial'
+    ));
+}
 
     public function categoria()
     {
-        $listaCategoria = Categoria::orderBy('nome_categoria')->get();
+        $listaCategoria = Categoria::orderBy('nome_categoria')->paginate(10);
 
         return view('admin.categoria.index', compact('listaCategoria'));
     }

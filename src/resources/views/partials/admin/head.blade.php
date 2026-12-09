@@ -117,3 +117,4 @@
     />
     
     <link rel="stylesheet" href="{{ asset('admin/css/style.css') }}" />
+    <link rel="stylesheet" href="{{ asset('admin/css/vivabem-admin.css') }}" />

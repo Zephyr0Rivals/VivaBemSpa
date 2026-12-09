@@ -14,7 +14,6 @@
     <link rel="stylesheet" href="{{ asset('admin/css/estilo-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('admin/css/documentacao.css') }}">
 
-   
 </head>
 
 <body>

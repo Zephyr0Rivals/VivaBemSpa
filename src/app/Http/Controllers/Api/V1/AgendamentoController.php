@@ -63,8 +63,6 @@ class AgendamentoController extends Controller{
             'data' => 'required|date_format:Y-m-d|after_or_equal:today',
         ]);
 
-        
-
         // 2. Busca o serviço pelo id da rota. Se não existir, responde 404.
         $servico = Servico::findOrFail($id);
         
@@ -105,6 +103,7 @@ class AgendamentoController extends Controller{
         // 2. Tenta criar o agendamentos solicitado caso 
         //    dê 23000, ele retorna a messagem dizendo
         //    que aquele horário acabou de ser ocupado.
+
 
         try {
             $agendamentos = Agendamento::create([
