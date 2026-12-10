@@ -11,10 +11,7 @@ use App\Http\Controllers\Api\V1\FavoritosController;
 use App\Http\Controllers\Api\V1\AgendamentoController;
 use App\Http\Controllers\Api\V1\PerfilController;
 use App\Http\Controllers\Api\V1\DepoimentoController;
-
 use App\Http\Controllers\Api\V1\AuthController;
-
-use KitLoong\MigrationsGenerator\Schema\Models\Index;
 
 
 Route::prefix('v1')->group(function(){
@@ -44,18 +41,19 @@ Route::prefix('v1')->group(function(){
             // ex: GET /api/v1/servicos/3/horarios?data=2026-12-30 
             // (o "?data" serve para específicar uma data)
 
-    /* -------------------------------------------------------------------------- */
-
+  
     /* AGENDAMENTOS  */
         
         //Rota que verifica se existe depoimentos pendetes em agendamentos CONCLUIDOS
         Route::get('/agendamentos/{id}/depoimentos-pendetes', [AgendamentoController::class, 'pendentesDepoimento']);
 
-    /* -------------- */
 
-
-
-
+    /* -------------------------------------------------------------------------- */
+    /*                            ROTA PARA FAZER LOGIN                           */
+    
+    /* -------------------------------------------------------------------------- */
+        Route::get('/auth/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1');
 
     /* -------------------------------------------------------------------------- */
     /*                          Requer token Sanctum válido                       */
