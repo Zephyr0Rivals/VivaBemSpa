@@ -12,11 +12,10 @@ class FavoritosController extends Controller
     /* -------------------- API que lista todos os Favoritos -------------------- */
     public function index(Request $request): JsonResponse
     {
-        $idCliente = $request->user()->id_cliente;
-
+        
         // 1- Consultar os favoritos no Banco
         $favoritos = Favoritos::where('status_favoritos', 'ATIVO')
-        ->where('id_cliente', $idCliente)
+        ->where('id_cliente', $request->user()->id_cliente)
         ->orderBy('id_favoritos', 'asc')
         ->get();
 
@@ -25,7 +24,6 @@ class FavoritosController extends Controller
             'message' => 'favoritos consultadas com sucesso',
             'total' => $favoritos->count(),
             'data' => $favoritos
-
         ], 200);
         
     }
@@ -54,11 +52,10 @@ class FavoritosController extends Controller
     /* --------------------- API que desfavorita um serviço --------------------- */
     public function desfavoritar(Request $request): JsonResponse{
         $dados = $request->validate([
-            'id_cliente'    =>  'required|integer|exists:tbl_cliente,id_cliente',
             'id_servico'    =>  'required|integer|exists:tbl_servico,id_servico',
         ]);
 
-        $favoritos = Favoritos::where('id_cliente', $dados['id_cliente'])
+        $favoritos = Favoritos::where('id_cliente', $request->user()->id_cliente)  
             ->where('id_servico', $dados['id_servico'])
             ->where('status_favoritos', 'ATIVO')
             ->firstOrFail();
@@ -68,8 +65,7 @@ class FavoritosController extends Controller
 
         return response()->json([
             'success'   => true,
-            'message'   => 'serviço desfavoritado com sucesso',
-            'data'      => $favoritos,
-        ], 200);
+            'message'   => 'serviço removido dos favoritos',
+        ]);
     }
 }

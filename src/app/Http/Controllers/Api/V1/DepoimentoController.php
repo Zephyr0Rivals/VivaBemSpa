@@ -20,7 +20,7 @@ class DepoimentoController extends Controller{
 
         // as 3 conferências: é meu? foi concluído? existe?
         $agendamento = Agendamento::where('id_agendamento', $id)
-            ->where('id_cliente')//<-- colocar id do login aqui
+            ->where('id_cliente', $request->user()->id_cliente)//<-- colocar id do login aqui
             ->where('status_agendamento', 'CONCLUIDO')
             ->firstOrFail();
 
